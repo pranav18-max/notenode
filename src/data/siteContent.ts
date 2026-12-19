@@ -341,3 +341,95 @@ export const curriculum: { branchId: string; scheme: string; semesters: Semester
 
 /** Flat list of every course (used for the feed's course tabs). */
 export const allCourses: Course[] = curriculum.semesters.flatMap((s) => s.courses);
+
+/* ───────────────────────────── Page copy (all pages) ───────────────────────────── */
+export const pageCopy = {
+  common: {
+    loading: "Loading…", retry: "Try again", save: "Save changes", saving: "Saving…", cancel: "Cancel", back: "Back",
+    genericError: "Something went wrong. Please try again.",
+    setupTitle: "Almost there",
+    setupBody: "The site can’t reach its database yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (see .env.example) and reload.",
+    notFoundTitle: "Page not found", notFoundBody: "That page doesn’t exist.", goFeed: "Go to the feed",
+    profile: "Profile", you: "You",
+  },
+  landing: {
+    stepsTitle: "How NoteNode works",
+    steps: [
+      { title: "Ask", body: "Pick your course and module, then ask. Asking costs no XP, so questions stay honest." },
+      { title: "Answer", body: `Answer with text, an image, a diagram or a clip under ${uploadLimits.clipMaxSeconds} seconds. Earn +${xpRules.answer} XP.` },
+      { title: "Get verified", body: `Faculty and lab TAs can add a gold stamp to the best answers. Verified answers earn +${xpRules.verified} XP.` },
+      { title: "Level up", body: `Every upvote earns +${xpRules.upvote} XP. Climb from Campus Novice to Campus Scholar.` },
+    ],
+    openTitle: "Waiting for an answer",
+    openEmpty: "Every question has an answer right now.",
+    levelsTitle: "Your scholar path",
+  },
+  auth: {
+    tabCode: "Email code", tabPassword: "Password",
+    sendCode: "Send code", codeLabel: "6-digit code", codeSent: (e: string) => `We sent a code to ${e}.`,
+    verify: "Verify and enter", changeEmail: "Use a different email",
+    nameLabel: "Your full name", nameHelp: "Use your real name. It shows on your questions and answers.",
+    signUp: "Create account", haveAccount: "Already have an account?", signInLink: "Sign in",
+    confirmEmail: "Account created. Check your email to confirm it, then sign in.",
+    badCredentials: "That email and password don’t match.",
+    domainDbError: "We couldn’t create that account. Use your @bmsit.in email.",
+    redirecting: "Signing you in…", callbackFailed: "Sign-in didn’t finish. Please try again.",
+    passwordHelp: "At least 8 characters.",
+  },
+  onboarding: {
+    prompts: ["Which branch are you in?", "Which section?", "Which semester?", "Which year?", "A couple of optional details"],
+    soon: "Soon", next: "Next", back: "Back",
+    semesterLabel: (n: number) => `Semester ${n}`, yearLabel: (n: number) => `Year ${n}`,
+    usnLabel: "USN (optional)",
+    usnHelp: "Only you and NoteNode admins can see this. It never appears on your public profile.",
+    escLabel: "Your ESC-II course (Semester 2)", escNone: "Not sure yet",
+  },
+  feed: {
+    allSemesters: "All semesters", forYouTitle: "For you",
+    forYouSub: (sem: number) => `Semester ${sem} courses`,
+    openTitle: "Waiting for an answer", openEmpty: "No unanswered questions right now.",
+    weekTitle: "This week", viewBoard: "View leaderboard",
+  },
+  question: {
+    notFound: "We couldn’t find that question.", noAnswers: "No answers yet. Yours could be the first.",
+    answersTitle: (n: number) => (n === 1 ? "1 answer" : `${n} answers`),
+    yourAnswer: "Your answer", answerPlaceholder: "Explain your thinking…",
+    addImage: "Add image", addClip: "Add clip", remove: "Remove", posting: "Posting…",
+    tooBigImage: (mb: number) => `Images must be under ${mb} MB.`,
+    tooBigClip: (mb: number) => `Clips must be under ${mb} MB.`,
+    clipTooLong: (s: number) => `Clips must be shorter than ${s} seconds.`,
+    badType: "That file type isn’t allowed.", maxFiles: "You can attach up to 3 files.",
+    clipUnreadable: "We couldn’t read that clip.",
+    upvote: "Upvote", upvoted: "Upvoted", accept: "Mark as helpful", accepted: "Accepted by asker",
+    report: "Report", reportReason: "Why are you reporting this?", reportSend: "Send report",
+    reportThanks: "Thanks. An admin will review it.", facultyNote: "Faculty note",
+    xpEarned: (n: number) => `+${n} XP`, levelUp: (name: string) => `Level up: ${name}`,
+    answerPosted: "Answer posted.", voted: "Upvoted.", acceptedToast: "Marked as helpful.",
+  },
+  ask: {
+    title: "Ask a question", sub: "Asking costs no XP. Clear questions get better answers.",
+    course: "Course", module: "Module (optional)", moduleN: (n: number) => `Module ${n}`, noModule: "Not sure",
+    titleLabel: "Your question", titleHelp: "10 to 300 characters.",
+    bodyLabel: "More detail (optional)", post: "Post question", posting: "Posting…",
+  },
+  materials: {
+    addTitle: "Add material (admins)", titleLabel: "Title", kind: "Type",
+    kindSyllabus: "Syllabus", kindLab: "Lab sheet", anyCourse: "Not tied to a course",
+    file: "File", upload: "Upload", uploading: "Uploading…", uploaded: "Material added.", open: "Open",
+  },
+  leaderboard: {
+    title: "Leaderboard", week: "This week", all: "All time",
+    empty: "No XP earned yet. Be the first.", xp: "XP",
+  },
+  profile: {
+    notFound: "We couldn’t find that profile.", edit: "Edit profile", signOut: "Sign out",
+    questions: "Questions asked", answers: "Answers posted", verified: "Verified answers",
+    badges: "Badges", locked: "Locked", recent: "Recent contributions", noneYet: "Nothing yet.",
+    nameLabel: "Display name", bioLabel: "Bio", avatarLabel: "Profile picture", saved: "Profile updated.",
+    asked: "Asked", answered: "Answered",
+    roleLabels: { student: "Student", faculty: "Faculty", evaluator: "Evaluator", admin: "Admin" } as Record<Role, string>,
+    toNext: (xp: number, name: string) => `${xp} XP to ${name}`, maxLevel: "Top level reached",
+    demoAccount: "Demo account", signedOut: "Signed out.",
+  },
+  evaluator: { stub: "The evaluator dashboard arrives in the next step." },
+};
