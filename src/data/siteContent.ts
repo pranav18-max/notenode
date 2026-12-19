@@ -432,4 +432,19 @@ export const pageCopy = {
     demoAccount: "Demo account", signedOut: "Signed out.",
   },
   evaluator: { stub: "The evaluator dashboard arrives in the next step." },
+  kinetic: {
+    fxOn: "Kinetic FX: ON", fxOff: "Kinetic FX: OFF",
+    fxHint: "Turn motion effects on or off",
+    fxSystem: "Your system is set to reduce motion, so effects stay off.",
+  },
+  lab: {
+    title: "Kinetic lab", sub: "A preview of the new building blocks. This page is removed before launch.",
+    spot: "Spotlight card", spotBody: "Move your cursor across this card. The glow, border beam, lift and tilt follow it.",
+    glass: "Liquid glass search", dock: "Sliding lens dock", magnetic: "Magnetic buttons",
+    flap: "Split-flap keyword", flapPrefix: "Stuck on", keys: "Keycaps", exploded: "Exploded card",
+    noQuestion: "No question to show yet.", searchEmpty: "No questions match.",
+  },
 };
+
+/** Words for the split-flap hero keyword. They come from real course names in the curriculum above. */
+export const heroKeywords = ["Calculus", "Quantum", "Programming", "Python", "Chemistry", "Electronics"];
