@@ -122,3 +122,21 @@ export async function addMaterial(uid: string, m: { title: string; kind: "syllab
   const { error } = await supabase.from("materials").insert({ title: m.title, kind: m.kind, course_id: m.course_id, storage_path: path, uploaded_by: uid });
   if (error) throw new Error(error.message);
 }
+
+/** Consecutive IST days (ending today, or yesterday if today is still empty) on which this person asked or answered. Looks back 40 days. */
+export async function fetchStreak(uid: string): Promise<number> {
+  const since = new Date(Date.now() - 40 * 86400000).toISOString();
+  const [a, q] = await Promise.all([
+    supabase.from("answers").select("created_at").eq("author_id", uid).gte("created_at", since),
+    supabase.from("questions").select("created_at").eq("author_id", uid).gte("created_at", since),
+  ]);
+  const istDay = (iso: string) => new Date(iso).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+  const prev = (day: string) => { const d = new Date(`${day}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
+  const days = new Set<string>();
+  for (const r of [...((a.data as { created_at: string }[] | null) ?? []), ...((q.data as { created_at: string }[] | null) ?? [])]) days.add(istDay(r.created_at));
+  const today = istDay(new Date().toISOString());
+  let cursor = days.has(today) ? today : prev(today);
+  let n = 0;
+  while (days.has(cursor)) { n++; cursor = prev(cursor); }
+  return n;
+}

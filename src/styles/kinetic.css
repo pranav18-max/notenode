@@ -63,6 +63,8 @@ html[data-refract="on"] .lglass { -webkit-backdrop-filter: url(#liquid-refract) 
 .lsearch-panel a { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 16px; transition: background 0.15s; }
 .lsearch-panel a:hover, .lsearch-panel a:focus-visible { background: rgba(255, 255, 255, 0.07); }
 .lsearch-panel .meta { font: 500 11px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.lsearch-foot { display: flex; gap: var(--sp-4); padding: 10px 14px 4px; margin-top: 4px; border-top: 1px solid var(--line); font: 500 11px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.lsearch-foot .keycap { margin-right: 4px; }
 .lsearch-panel .empty { padding: 12px 14px; color: var(--muted); font-size: var(--fs-14); }
 
 /* sliding liquid lens tab dock */

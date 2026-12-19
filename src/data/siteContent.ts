@@ -432,6 +432,12 @@ export const pageCopy = {
     demoAccount: "Demo account", signedOut: "Signed out.",
   },
   evaluator: { stub: "The evaluator dashboard arrives in the next step." },
+  shell: {
+    skip: "Skip to content", mainNav: "Main", searchLabel: "Search questions",
+    streakDays: (n: number) => (n === 1 ? "1-day streak" : `${n}-day streak`),
+    levelTitle: (lvl: number, name: string, xp: number) => `Level ${lvl}: ${name} · ${xp} XP`,
+    close: "close", open: "open", navProfile: "Profile",
+  },
   kinetic: {
     fxOn: "Kinetic FX: ON", fxOff: "Kinetic FX: OFF",
     fxHint: "Turn motion effects on or off",
