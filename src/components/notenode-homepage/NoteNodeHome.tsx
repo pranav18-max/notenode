@@ -743,12 +743,12 @@ export function NoteNodeHome({
         if (s === heroSurface) {
           const calm = quiet
             ? 0
-            : clamp(-heroSection.getBoundingClientRect().top / (H * 0.58));
+            : clamp(-heroSection!.getBoundingClientRect().top / (H * 0.58));
           drawHeroFrame(s, drawBeads, t, calm, mobile, s.mouse!);
         } else if (s === chromeSurface) {
           drawChromeFrame(s, litVal, shineVal);
         } else if (s === glyphSurface) {
-          const box = rolesSection.getBoundingClientRect();
+          const box = rolesSection!.getBoundingClientRect();
           if (!manual && !quiet && box.top < H * 0.4 && box.bottom > H * 0.6) {
             countdown += dt;
             tabs[selection]?.style.setProperty("--elapsed", `${(countdown * 100) / 6}%`);

@@ -1,182 +1,267 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { brand, copy, pageCopy } from "../data/siteContent";
 import { fetchQuestions, fetchStreak } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { courseById } from "../lib/format";
-import { glideRim } from "../lib/rim";
 import { getLevelProgress } from "../lib/xp";
 import { AmbientWaveBg } from "./AmbientWaveBg";
 import { Avatar } from "./Avatar";
-import { FxToggle } from "./FxToggle";
-import { Keycap } from "./Keycap";
 import { LiquidGlassSearch, type SearchResult } from "./LiquidGlassSearch";
-import { LiquidTabDock } from "./LiquidTabDock";
-import { Logo } from "./Logo";
+import { LogoMark } from "./Logo";
 import { MagneticButton } from "./MagneticButton";
 import { RollingNumber } from "./RollingNumber";
 
 const S = pageCopy.shell;
-const NAV = [
-  { id: "feed", label: copy.nav.feed, to: "/feed" },
-  { id: "materials", label: copy.nav.materials, to: "/materials" },
-  { id: "leaderboard", label: copy.nav.leaderboard, to: "/leaderboard" },
+const NAV_ITEMS = [
+  { label: copy.nav.feed, to: "/feed", d: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z" },
+  { label: copy.nav.materials, to: "/materials", d: "M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm7 0v5h5M9.5 13h5M9.5 17h5" },
+  { label: copy.nav.leaderboard, to: "/leaderboard", d: "M4 20V11h4v9M10 20V4h4v16M16 20v-7h4v7M2.5 20h19" },
+  { label: S.navProfile, to: "/u/me", d: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7.5 8.5c1.2-4.6 4.4-6.5 7.5-6.5s6.3 1.9 7.5 6.5" },
+  { label: "Settings", to: "/settings", d: "M4 7h10m4 0h2M4 17h3m4 0h9M14 5v4M7 15v4" },
 ];
-const activeNav = (path: string) =>
-  path.startsWith("/feed") || path.startsWith("/q/") ? "feed" : NAV.find((n) => path.startsWith(n.to))?.id ?? "";
 
-const typing = () => {
-  const el = document.activeElement as HTMLElement | null;
-  return !!el && (["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName) || el.isContentEditable);
+const Icon = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+
+const readRail = () => {
+  try {
+    return localStorage.getItem("nn-rail") === "1";
+  } catch {
+    return false;
+  }
 };
 
-function Flame() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4-2 5-2 8a3 3 0 0 0 6 0c0-1-.5-2-1-3 3 1 5 4 5 7a8 8 0 0 1-16 0c0-5 4-7 8-12z" /></svg>;
-}
-
-function Topbar() {
-  const { profile, session } = useAuth();
+export function Layout() {
+  const { pathname, search } = useLocation();
   const nav = useNavigate();
-  const loc = useLocation();
-  const bar = useRef<HTMLElement>(null);
-  const input = useRef<HTMLInputElement>(null);
+  const { profile, session } = useAuth();
+  const [rail, setRail] = useState(readRail);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [q, setQ] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [streak, setStreak] = useState(0);
+  const input = useRef<HTMLInputElement>(null);
   const uid = session?.user.id ?? null;
+  const isFeed = pathname === "/" || pathname === "/feed";
 
-  // keep the box in step with ?q= on the feed
-  useEffect(() => { setQ(new URLSearchParams(loc.search).get("q") ?? ""); }, [loc.search]);
-
-  // instant results (debounced), public read so it works signed out
   useEffect(() => {
-    const term = q.trim();
-    if (!term) { setResults([]); return; }
+    try {
+      localStorage.setItem("nn-rail", rail ? "1" : "0");
+    } catch {
+      /* ignore private mode */
+    }
+  }, [rail]);
+
+  useEffect(() => {
+    setOpen(false);
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setQ(new URLSearchParams(search).get("q") ?? "");
+  }, [search]);
+
+  useEffect(() => {
+    if (!q.trim()) {
+      setResults([]);
+      return;
+    }
     let live = true;
     const t = window.setTimeout(() => {
-      fetchQuestions({ q: term, limit: 5 })
+      fetchQuestions({ q, limit: 5 })
         .then((r) => live && setResults(r.map((x) => ({ id: x.id, title: x.title, meta: courseById(x.course_id)?.name, to: `/q/${x.id}` }))))
         .catch(() => live && setResults([]));
     }, 250);
-    return () => { live = false; window.clearTimeout(t); };
+    return () => {
+      live = false;
+      window.clearTimeout(t);
+    };
   }, [q]);
 
-  // real streak: refresh when you sign in or move between pages
   useEffect(() => {
-    if (!uid) { setStreak(0); return; }
-    let live = true;
-    fetchStreak(uid).then((n) => live && setStreak(n)).catch(() => live && setStreak(0));
-    return () => { live = false; };
-  }, [uid, loc.pathname]);
+    if (uid) fetchStreak(uid).then(setStreak).catch(() => setStreak(0));
+    else setStreak(0);
+  }, [uid, pathname]);
 
-  // shortcuts: / and Ctrl/⌘+K focus search, A opens Ask
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const k = e.key.toLowerCase();
-      if ((e.metaKey || e.ctrlKey) && k === "k") { e.preventDefault(); input.current?.focus(); return; }
-      if (e.metaKey || e.ctrlKey || e.altKey || typing()) return;
-      if (e.key === "/") { e.preventDefault(); input.current?.focus(); }
-      else if (k === "a" && uid) nav("/ask");
+      const typing = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName ?? "");
+      if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") || (e.key === "/" && !typing)) {
+        e.preventDefault();
+        input.current?.focus();
+      } else if (e.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    const onGlow = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null;
+      const card = target?.closest?.(".card, .pf-shell") as HTMLElement | null;
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--x", `${e.clientX - r.left}px`);
+      card.style.setProperty("--y", `${e.clientY - r.top}px`);
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [uid, nav]);
-
-  // compact the bar a little once the page scrolls (DOM only, no re-render)
-  useEffect(() => {
-    const on = () => bar.current?.classList.toggle("scrolled", window.scrollY > 12);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    document.addEventListener("pointermove", onGlow);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointermove", onGlow);
+    };
   }, []);
 
-  const lvl = profile ? getLevelProgress(profile.xp).current : null;
-
   return (
-    <header className="topbar" ref={bar}>
-      <div className="topbar-in">
-        <Link to="/" className="logo-link lglass" aria-label={brand.name} onPointerMove={glideRim}><Logo /></Link>
+    <div className={`shell${rail ? " rail" : ""}${open ? " open" : ""}`}>
+      <a href="#main" className="skip">
+        {S.skip}
+      </a>
+      <AmbientWaveBg />
 
-        <div className="tb-search">
-          <LiquidGlassSearch value={q} onChange={setQ} inputRef={input} placeholder={copy.feed.searchPlaceholder} label={S.searchLabel}
-            onSubmit={() => nav(q.trim() ? `/feed?q=${encodeURIComponent(q.trim())}` : "/feed")}
-            results={results} emptyText={copy.feed.emptySearch}
-            footer={<><span><Keycap>↵</Keycap> {S.open}</span><span><Keycap>Esc</Keycap> {S.close}</span></>} />
+      {/* Compressible / expandable glassy matte sidebar */}
+      <aside className="side" aria-label={S.mainNav}>
+        <div className="side-top">
+          <Link to="/" className="side-item side-brand" title={brand.name}>
+            <LogoMark size={34} />
+            <span className="side-label">{brand.name}</span>
+          </Link>
+          <button type="button" className="side-close" onClick={() => setOpen(false)} aria-label={S.close}>
+            <Icon d="M6 6l12 12M18 6 6 18" />
+          </button>
         </div>
 
-        <LiquidTabDock mode="nav" size="sm" className="tb-dock" ariaLabel={S.mainNav} items={NAV} value={activeNav(loc.pathname)} />
+        <nav className="side-nav" aria-label={S.mainNav}>
+          {NAV_ITEMS.map((item) => {
+            const active =
+              pathname === item.to ||
+              (item.to === "/feed" && (isFeed || pathname.startsWith("/q/"))) ||
+              (item.to === "/u/me" && pathname.startsWith("/u/"));
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                title={item.label}
+                data-tip={item.label}
+                className={`side-item${active ? " on" : ""}`}
+                aria-current={active ? "page" : undefined}
+              >
+                <Icon d={item.d} />
+                <span className="side-label">{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="side-bottom">
+          <button
+            type="button"
+            className="side-item side-fold"
+            onClick={() => setRail((r) => !r)}
+            aria-expanded={!rail}
+            aria-label={rail ? "Expand sidebar" : "Collapse sidebar"}
+            title={rail ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            <Icon d="M15 6l-6 6 6 6" />
+            <span className="side-label">{rail ? "Expand" : "Collapse"}</span>
+          </button>
+        </div>
+      </aside>
+
+      <button type="button" className="side-shade" aria-label={S.close} onClick={() => setOpen(false)} />
+
+      {/* Topbar: no nav links — hamburger (mobile) | centered expanded search | XP & Ask CTA */}
+      <header className={`topbar${scrolled ? " scrolled" : ""}`}>
+        <div className="tb-left">
+          <button type="button" className="burger lglass" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}>
+            <Icon d="M4 7h16M4 12h16M4 17h16" />
+          </button>
+        </div>
+
+        <div className="tb-search">
+          <LiquidGlassSearch
+            value={q}
+            onChange={setQ}
+            inputRef={input}
+            placeholder={copy.feed.searchPlaceholder}
+            label={S.searchLabel}
+            results={results}
+            emptyText={copy.feed.emptySearch}
+            onSubmit={() => nav(q.trim() ? `/feed?q=${encodeURIComponent(q.trim())}` : "/feed")}
+          />
+        </div>
 
         <div className="tb-right">
-          <span className="tb-fx"><FxToggle /></span>
-          {session && profile && lvl ? (
+          {profile ? (
             <>
-              <Link to="/u/me" className="rank-pill lglass" onPointerMove={glideRim} title={S.levelTitle(lvl.level, lvl.name, profile.xp)}>
-                <Avatar name={profile.display_name} url={profile.avatar_url} size={28} />
-                <span className="label rp-level">L{lvl.level}</span>
-                <span className="rp-xp"><RollingNumber value={profile.xp} /><span className="label"> XP</span></span>
+              <Link
+                to="/u/me"
+                className="rank-pill lglass"
+                title={(() => {
+                  const { current } = getLevelProgress(profile.xp);
+                  return S.levelTitle(current.level, current.name, profile.xp);
+                })()}
+              >
+                <Avatar name={profile.display_name} url={profile.avatar_url} size={32} />
+                <span className="rp-meta">
+                  <RollingNumber value={profile.xp} /> <span className="rp-unit">XP</span>
+                </span>
                 {streak > 0 && (
                   <span className="rp-streak" title={S.streakDays(streak)}>
-                    <span className="pulse-dot" aria-hidden="true" /><Flame />{streak}<span className="sr-only"> {S.streakDays(streak)}</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12.6 2.5c.3 3.4-1.8 5.2-3.4 6.9C7.6 11.1 6.5 13 6.5 15.2a5.5 5.5 0 0 0 11 0c0-3-1.8-5.6-3.7-7.4.2 1.8-.4 3.1-1.5 3.9-.2-3.3 1-6.5.3-9.2z" />
+                    </svg>
+                    {streak}
                   </span>
                 )}
               </Link>
-              <MagneticButton as={Link} to="/ask" variant="primary" className="tb-ask">{copy.nav.ask}<Keycap combo="a">A</Keycap></MagneticButton>
+              <MagneticButton as={Link} to="/ask" className="tb-ask">
+                {copy.nav.ask}
+              </MagneticButton>
             </>
           ) : (
-            <MagneticButton as={Link} to="/login" variant="primary">{copy.nav.signIn}</MagneticButton>
+            <MagneticButton as={Link} to="/login" className="tb-signin">
+              {copy.nav.signIn}
+            </MagneticButton>
           )}
         </div>
-      </div>
-    </header>
-  );
-}
+      </header>
 
-function BottomNav() {
-  const { session } = useAuth();
-  return (
-    <nav className="bottom-nav lglass" aria-label={S.mainNav} onPointerMove={glideRim}>
-      <NavLink to="/feed">{copy.nav.feed}</NavLink>
-      <NavLink to="/materials">{copy.nav.materials}</NavLink>
-      <NavLink to={session ? "/ask" : "/login"} className="ask-fab" aria-label={copy.nav.ask}>+</NavLink>
-      <NavLink to="/leaderboard">{copy.nav.leaderboard}</NavLink>
-      <NavLink to={session ? "/u/me" : "/login"}>{session ? S.navProfile : copy.nav.signIn}</NavLink>
-    </nav>
-  );
-}
+      <main className="main" id="main">
+        <Outlet />
+      </main>
 
-export function Layout() {
-  const loc = useLocation();
+      {isFeed && (
+        <div className="side-mark" aria-hidden="true">
+          {brand.name}
+        </div>
+      )}
 
-  useEffect(() => {
-    // cursor-following glow on legacy .card surfaces (SpotlightCard drives its own)
-    const h = (e: PointerEvent) => {
-      const c = (e.target as HTMLElement | null)?.closest?.(".card") as HTMLElement | null;
-      if (!c) return;
-      const r = c.getBoundingClientRect();
-      c.style.setProperty("--x", `${e.clientX - r.left}px`);
-      c.style.setProperty("--y", `${e.clientY - r.top}px`);
-    };
-    document.addEventListener("pointermove", h);
-    return () => document.removeEventListener("pointermove", h);
-  }, []);
-  useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
-
-  return (
-    <>
-      <a href="#main" className="skip">{S.skip}</a>
-      <AmbientWaveBg />
-      <Topbar />
-      <main className="main" id="main"><Outlet /></main>
       <footer className="footer container">
-        <div className="footer-left"><div className="label">{brand.footerLine}</div><FxToggle /></div>
+        <div className="label">{brand.footerLine}</div>
         <div className="footer-links">
           <a href={`mailto:${brand.contactEmail}`}>{brand.contactEmail}</a>
-          <a href={brand.repoUrl} rel="noopener noreferrer">GitHub</a>
+          <a href={brand.repoUrl}>GitHub</a>
           <Link to="/terms">{copy.footer.terms}</Link>
           <Link to="/privacy">{copy.footer.privacy}</Link>
         </div>
       </footer>
-      <BottomNav />
-    </>
+    </div>
   );
 }

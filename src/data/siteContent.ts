@@ -454,3 +454,29 @@ export const pageCopy = {
 
 /** Words for the split-flap hero keyword. They come from real course names in the curriculum above. */
 export const heroKeywords = ["Calculus", "Quantum", "Programming", "Python", "Chemistry", "Electronics"];
+
+/* ───── Homepage preview copy ───── */
+export const home = {
+  eyebrow: "BMSIT&M · Campus Q&A",
+  intro: "Campus-only Q&A and verified study notes built for engineering exams—no generic internet noise.",
+  mapHint: "Your courses, connected. Tap one to open its questions.",
+  short: {
+    "calculus-linear-algebra": "Calculus", "quantum-computing-physics": "Quantum", caed: "CAED", "intro-mechanical": "Mechanical",
+    "programming-in-c": "C", "ode-numerical-methods": "ODE", "chemistry-smart-materials": "Chemistry", "intro-ai": "AI",
+    "python-programming": "Python", "esc2-electronics": "Electronics", "esc2-electrical": "Electrical",
+    "data-structures": "Data Structures", "maths-for-cs": "Maths for CS", "operating-systems": "OS",
+  } as Record<string, string>,
+  storyEyebrow: "How NoteNode works",
+  steps: [
+    ["Ask", "Post doubts tagged by course and module with zero friction.", "0 XP", "Cost to ask any syllabus question"],
+    ["Answer", "Upload clear handwritten derivations, diagrams, or concise explanations.", `+${xpRules.answer} XP`, "For your first answer to a classmate"],
+    ["Get verified", "Professors and lab TAs stamp accurate answers with a gold verification badge.", `+${xpRules.verified} XP`, "Earned for every faculty-verified answer"],
+    ["Level up", "Earn XP, unlock scholar ranks, and climb the campus leaderboard before internals.", `+${xpRules.upvote} XP`, "For every upvote"],
+  ],
+  waiting: "Waiting for a faculty stamp",
+  fallback: {
+    course: "Data Structures & Applications · Module 2",
+    question: "In a circular queue implemented using an array of size N, why do we sacrifice one slot ((rear + 1) % N == front) instead of using the entire array capacity?",
+    answer: "Leaving one slot empty guarantees front == rear strictly means empty, while (rear + 1) % N == front strictly means full.",
+  },
+};

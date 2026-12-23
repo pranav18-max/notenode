@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { LiquidDefs } from "./components/LiquidDefs";
 import { RequireAuth, RequireOnboarded, RequireRole } from "./components/Guards";
@@ -8,8 +8,9 @@ import Ask from "./pages/Ask";
 import AuthCallback from "./pages/AuthCallback";
 import EvaluatorDashboard from "./pages/EvaluatorDashboard";
 import Feed from "./pages/Feed";
+import Home from "./pages/home/Home";
 import KineticLab from "./pages/KineticLab";
-import Landing from "./pages/Landing";
+import Settings from "./pages/Settings";
 import Leaderboard from "./pages/Leaderboard";
 import Legal from "./pages/Legal";
 import Login from "./pages/Login";
@@ -34,8 +35,10 @@ export default function App() {
     <>
     <LiquidDefs />
     <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/preview" element={<Navigate to="/" replace />} />
+      <Route path="/home" element={<Navigate to="/" replace />} />
       <Route element={<Layout />}>
-        <Route path="/" element={<Landing />} />
         <Route path="/feed" element={<Feed />} />
         <Route path="/q/:id" element={<QuestionPage />} />
         <Route path="/materials" element={<Materials />} />
@@ -47,6 +50,7 @@ export default function App() {
         <Route path="/ask" element={<RequireOnboarded><Ask /></RequireOnboarded>} />
         <Route path="/evaluator-dashboard" element={<RequireRole roles={["faculty", "evaluator"]}><EvaluatorDashboard /></RequireRole>} />
         <Route path="/kinetic-lab" element={<KineticLab />} />
+        <Route path="/settings" element={<RequireAuth><Settings /></RequireAuth>} />
         <Route path="/terms" element={<Legal kind="terms" />} />
         <Route path="/privacy" element={<Legal kind="privacy" />} />
         <Route path="*" element={<NotFound />} />

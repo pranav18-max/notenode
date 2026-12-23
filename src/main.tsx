@@ -8,6 +8,7 @@ import { FxProvider } from "./lib/fx";
 import "./styles/global.css";
 import "./styles/components.css";
 import "./styles/kinetic.css";
+import "./styles/shell.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
