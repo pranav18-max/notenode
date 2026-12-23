@@ -1,0 +1,79 @@
+@font-face { font-family: "NN Inter"; src: url("/media/regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "NN Inter"; src: url("/media/medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "NN Inter"; src: url("/media/semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "NN Inter"; src: url("/media/italic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "NN Mono"; src: url("/media/mono.woff2") format("woff2"); font-display: swap; }
+
+.nn-home { --paper: #fafaf8; --ink: #0f0f0f; --dim: #5c5f5a; --hair: rgba(15,15,15,.14); background: var(--paper); color: var(--ink); font-family: "NN Inter", system-ui, sans-serif; }
+.nn-home .nn-body { container-type: inline-size; }
+.nn-home h1, .nn-home h2, .nn-home h3 { font-family: inherit; font-weight: 500; letter-spacing: -.045em; line-height: 1; }
+.nn-home em { font-style: italic; font-weight: 500; }
+.nn-home .nn-wrap { max-width: 1280px; margin: 0 auto; padding-inline: clamp(20px, 4cqw, 48px); }
+.nn-home .nn-eyebrow { font: 400 12px "NN Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
+.nn-home :focus-visible { outline-color: currentColor; }
+
+.nn-head { position: fixed; z-index: 40; inset: 12px 16px auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.nn-pill { display: flex; align-items: center; gap: 20px; padding: 8px 16px; border-radius: 999px; background: rgba(250,250,248,.82); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid var(--hair); font-size: 14px; font-weight: 500; }
+.nn-brand { gap: 8px; font-weight: 600; }
+.nn-home kbd { font: 400 11px "NN Mono", monospace; opacity: .6; }
+.nn-home .nn-btn { display: inline-flex; padding: 12px 20px; border-radius: 999px; border: 1px solid transparent; font-size: 14px; font-weight: 600; transition: transform .2s; }
+.nn-home .nn-btn:hover { transform: translateY(-2px); }
+.nn-home .lime { background: var(--lime); color: var(--ink); }
+.nn-home .dark { background: var(--ink); color: var(--paper); }
+.nn-home .line { border-color: var(--ink); }
+.nn-home .nn-menu-btn { display: none; }
+.nn-menu[open] { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 24px; background: var(--ink); color: var(--paper); display: flex; flex-direction: column; align-items: flex-start; gap: 20px; font-size: 32px; }
+@media (max-width: 860px) { .nn-home .nn-nav, .nn-home .nn-cta { display: none; } .nn-home .nn-menu-btn { display: inline-flex; } }
+
+.nn-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 4cqw; align-items: center; min-height: 100vh; padding-block: 100px 48px; }
+.nn-hero h1 { font-size: clamp(2.6rem, 6.4cqw, 5.6rem); }
+.nn-intro { max-width: 46ch; margin: 24px 0; color: var(--dim); font-size: 1.1rem; }
+.nn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.nn-map { position: relative; aspect-ratio: 1; }
+.nn-map svg { width: 100%; height: 100%; fill: none; }
+.nn-edge { stroke: var(--hair); stroke-width: .5; }
+.nn-run { stroke: #8fc700; stroke-width: 1; stroke-linecap: round; stroke-dasharray: 7 93; animation: nn-run 6s linear infinite; }
+@keyframes nn-run { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.nn-node { position: absolute; width: 0; height: 0; }
+.nn-node i { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); transition: box-shadow .2s, background .2s; }
+.nn-node.s2 i { background: var(--paper); border: 4px solid var(--ink); }
+.nn-node.s3 i { background: var(--paper); border: 1.5px dashed var(--ink); }
+.nn-node:hover i, .nn-node:focus-visible i { background: var(--lime); box-shadow: 0 0 0 7px rgba(184,255,0,.4); }
+.nn-node span { position: absolute; left: 14px; top: -8px; white-space: nowrap; font: 400 11px "NN Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+.nn-node.left span { left: auto; right: 14px; }
+.nn-hero figcaption { margin-top: 12px; text-align: center; font-size: 12px; color: var(--dim); }
+
+.nn-story { background: var(--ink); color: var(--paper); padding-block: 120px; --dim: #a3a8a2; }
+.nn-story h2 { font-size: clamp(2rem, 4.6cqw, 3.8rem); max-width: 18ch; }
+.nn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6cqw; margin-top: 56px; }
+.nn-sheet { position: sticky; top: 90px; padding: 28px; border-radius: 20px; color: var(--ink); --dim: #5c5f5a;
+  background: var(--paper) repeating-linear-gradient(transparent 0 27px, rgba(15,15,15,.06) 27px 28px); }
+.nn-q { display: block; font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
+.nn-sheet img { width: 100%; max-height: 230px; object-fit: contain; border-radius: 12px; }
+.nn-sheet p:not(.nn-eyebrow) { margin: 12px 0; font-size: 14px; }
+.nn-sheet .r { margin-top: 14px; transition: opacity .5s, transform .5s; }
+.nn-sheet[data-step="0"] .r, .nn-sheet[data-step="1"] :is(.r2, .r3), .nn-sheet[data-step="2"] .r3 { opacity: 0; transform: translateY(14px); }
+.nn-home .r2 .stamp { background: var(--ink); }
+.nn-wait { display: inline-block; padding: 6px 12px; border: 1.5px dashed #a57b1c; border-radius: 999px; color: #7a5a10; font: 400 11px "NN Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
+.nn-ladder { display: flex; align-items: flex-end; gap: 6px; }
+.nn-ladder span { flex: 1; border-radius: 6px 6px 0 0; background: var(--ink); color: var(--lime); font: 400 11px "NN Mono", monospace; text-align: center; padding-top: 6px; }
+.nn-story ol { list-style: none; padding: 0; }
+.nn-story li { min-height: 62vh; padding-left: 24px; border-left: 2px solid rgba(255,255,255,.14); transition: border-color .3s; }
+.nn-story li.on { border-color: var(--lime); }
+.nn-story h3 { font-size: 2.2rem; }
+.nn-story li p { margin: 12px 0 24px; color: var(--dim); max-width: 38ch; }
+.nn-story li b { display: block; font: 500 clamp(2.4rem, 5cqw, 4rem) "NN Inter", sans-serif; letter-spacing: -.05em; color: var(--lime); }
+.nn-story small { color: var(--dim); }
+.nn-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-block: 32px; font-size: 13px; }
+.nn-foot button:not(.fxtoggle) { background: none; border: 0; }
+.nn-foot .fxtoggle { background: var(--ink); }
+
+@container (max-width: 860px) {
+  .nn-hero, .nn-grid { grid-template-columns: 1fr; }
+  .nn-sheet { position: static; }
+  .nn-sheet[data-step] .r { opacity: 1; transform: none; }
+  .nn-story li { min-height: 0; padding-bottom: 40px; }
+  .nn-node span { font-size: 9px; }
+}
+html[data-fx="off"] .nn-run { animation: none; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .nn-run { animation: none; } }
