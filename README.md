@@ -4,7 +4,7 @@ NoteNode: Syncing Campus Knowledge. A campus Q&A and study network for BMSIT&M s
 
 Stack: Vite + React + TypeScript, Supabase (database, login, file storage), Vercel (hosting). MIT licensed.
 
-## Run locally
+## Run locally .
 ```
 npm install
 npm run dev      # http://localhost:5173
