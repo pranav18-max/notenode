@@ -17,7 +17,7 @@
 .shell .tb-search { flex: 1; } .shell .tb-search .lsearch { max-width: 640px; }
 .shell .tb-search .lsearch input { padding-block: 16px; }
 .shell .main, .shell .footer { margin-left: var(--side); transition: margin .4s var(--spring); }
-.shell .footer { max-width: none; }
+.shell .footer { max-width: none; width: auto; }
 .burger, .side-shade { display: none; }
 .side-mark { position: fixed; right: -1vw; top: 0; z-index: -1; writing-mode: vertical-rl; transform: rotate(180deg); font: 800 15vh/1 var(--font-display); color: rgba(255,255,255,.06); pointer-events: none; }
 .feed-title { color: var(--lime); }

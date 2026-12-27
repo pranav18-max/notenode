@@ -53,7 +53,7 @@
 .card > * { position: relative; }
 .card.glass { background: var(--glass-fill); }
 .qcard { display: block; }
-.qtitle { font-size: 1.5rem; line-height: 1.2; margin: var(--sp-2) 0 var(--sp-3); }
+.qtitle { font-size: 1.5rem; line-height: 1.2; margin: var(--sp-2) 0 var(--sp-3); overflow-wrap: anywhere; }
 .qfoot { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
 .qbadges { display: flex; align-items: center; gap: var(--sp-2); }
 .tag { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: var(--r-tag); background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
@@ -84,7 +84,7 @@
 .rail { display: flex; flex-direction: column; gap: var(--sp-4); position: sticky; top: 84px; }
 .rail-card h3 { font-size: var(--fs-20); margin-bottom: var(--sp-2); }
 .rail-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); font-size: var(--fs-14); }
-.rail-list a { color: var(--muted); } .rail-list a:hover { color: var(--text); }
+.rail-list a { color: var(--muted); overflow-wrap: anywhere; } .rail-list a:hover { color: var(--text); }
 .rail-sub { margin: var(--sp-4) 0 var(--sp-2); }
 .rail-board { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
 .rail-board li { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-14); }
