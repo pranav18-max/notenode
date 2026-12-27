@@ -34,7 +34,7 @@
 .stat-grid .card { background: var(--surface-2); border: 0; }
 .stat-grid .big { color: var(--lime); }
 
-html, body { overflow-x: hidden; }
+html, body { overflow-x: clip; }
 img, video { height: auto; }
 @media (max-width: 768px) {
   .shell, .shell.rail { --side: 0px; }

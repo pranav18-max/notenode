@@ -44,9 +44,9 @@ export default function App() {
         <Route path="quizzes" element={<Quizzes manage />} />
         <Route path="materials" element={<Materials />} />
       </Route>
+      <Route path="/" element={<Home />} />
       <Route path="/preview" element={<Home />} />
       <Route element={<Layout />}>
-        <Route path="/" element={<Feed />} />
         <Route path="/feed" element={<Feed />} />
         <Route path="/q/:id" element={<QuestionPage />} />
         <Route path="/materials" element={<Materials />} />
