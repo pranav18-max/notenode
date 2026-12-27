@@ -42,7 +42,7 @@ export default function Materials() {
             </a>))}
       </div>
 
-      {profile?.role === "admin" && (
+      {profile && profile.role !== "student" && (
         <form className="card form spacer" onSubmit={upload}>
           <h3>{M.addTitle}</h3>
           <label className="field"><span>{M.titleLabel}</span><input className="input" value={title} onChange={(e) => setTitle(e.target.value)} required maxLength={200} /></label>

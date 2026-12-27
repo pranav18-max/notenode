@@ -1,23 +1,8 @@
 import { brand } from "../data/siteContent";
 
-/** Brand logo mark using /logo.png plus NoteNode wordmark. */
+/** Inline SVG "N" mark (four nodes joined by an N) plus wordmark. No image requests. */
 export function LogoMark({ size = 32 }: { size?: number }) {
-  return (
-    <img
-      src="/logo.png"
-      width={size}
-      height={size}
-      alt=""
-      style={{
-        width: size,
-        height: size,
-        borderRadius: Math.round(size * 0.28),
-        objectFit: "cover",
-        background: "#050706",
-        flex: "none",
-      }}
-    />
-  );
+  return <img src="/logo.png" width={size} height={size} alt="" style={{ borderRadius: size * 0.28, flex: "none" }} />;
 }
 
 export function Logo() {

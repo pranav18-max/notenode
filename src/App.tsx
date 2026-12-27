@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { LiquidDefs } from "./components/LiquidDefs";
 import { RequireAuth, RequireOnboarded, RequireRole } from "./components/Guards";
@@ -10,6 +10,9 @@ import EvaluatorDashboard from "./pages/EvaluatorDashboard";
 import Feed from "./pages/Feed";
 import Home from "./pages/home/Home";
 import KineticLab from "./pages/KineticLab";
+import Quizzes from "./pages/Quizzes";
+import StaffLogin from "./pages/StaffLogin";
+import { EvalLayout } from "./components/EvalLayout";
 import Settings from "./pages/Settings";
 import Leaderboard from "./pages/Leaderboard";
 import Legal from "./pages/Legal";
@@ -35,10 +38,15 @@ export default function App() {
     <>
     <LiquidDefs />
     <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/preview" element={<Navigate to="/" replace />} />
-      <Route path="/home" element={<Navigate to="/" replace />} />
+      <Route path="/staff" element={<StaffLogin />} />
+      <Route path="/evaluator-dashboard" element={<RequireRole roles={["faculty", "evaluator"]}><EvalLayout /></RequireRole>}>
+        <Route index element={<EvaluatorDashboard />} />
+        <Route path="quizzes" element={<Quizzes manage />} />
+        <Route path="materials" element={<Materials />} />
+      </Route>
+      <Route path="/preview" element={<Home />} />
       <Route element={<Layout />}>
+        <Route path="/" element={<Feed />} />
         <Route path="/feed" element={<Feed />} />
         <Route path="/q/:id" element={<QuestionPage />} />
         <Route path="/materials" element={<Materials />} />
@@ -48,7 +56,7 @@ export default function App() {
         <Route path="/auth/callback" element={<AuthCallback />} />
         <Route path="/onboarding" element={<RequireAuth><Onboarding /></RequireAuth>} />
         <Route path="/ask" element={<RequireOnboarded><Ask /></RequireOnboarded>} />
-        <Route path="/evaluator-dashboard" element={<RequireRole roles={["faculty", "evaluator"]}><EvaluatorDashboard /></RequireRole>} />
+        <Route path="/quizzes" element={<Quizzes />} />
         <Route path="/kinetic-lab" element={<KineticLab />} />
         <Route path="/settings" element={<RequireAuth><Settings /></RequireAuth>} />
         <Route path="/terms" element={<Legal kind="terms" />} />

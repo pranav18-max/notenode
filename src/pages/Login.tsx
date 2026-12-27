@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { brand, copy, pageCopy } from "../data/siteContent";
 import { homePathFor, useAuth } from "../lib/auth";
 import { supabase } from "../lib/supabase";
@@ -108,6 +108,7 @@ export default function Login() {
             {mode === "signin" ? copy.login.createProfile : A.signInLink}
           </button>
         </p>
+        <Link to="/staff" className="btn btn-block">Faculty / Evaluator sign in</Link>
         <p className="muted small center-text">{copy.login.legal}</p>
       </div>
     </div>
